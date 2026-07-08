@@ -1,0 +1,67 @@
+// Bundled, offline suggestion list for the Location comboboxes. Focused on
+// Greater London (the bulk of this app's demo/creative-industry context)
+// with a shorter tail of other major UK cities. Purely a typeahead assist —
+// any free-text value is still accepted by the fields that use this list.
+
+const LONDON_AREAS = [
+  'Shoreditch',
+  'Camden',
+  'Islington',
+  'Hackney',
+  'Brixton',
+  'Soho',
+  'Clapham',
+  'Greenwich',
+  'Richmond',
+  'Chelsea',
+  'Kensington',
+  'Notting Hill',
+  'Peckham',
+  'Dalston',
+  'Hampstead',
+  'Fulham',
+  'Battersea',
+  'Wimbledon',
+  'Bermondsey',
+  'Deptford',
+  'Stratford',
+  'Canary Wharf',
+  'Southwark',
+  'Lambeth',
+  'Wandsworth',
+  'Highbury',
+  'Finsbury Park',
+  'Angel',
+  'Bethnal Green',
+  'Whitechapel',
+  'Mayfair',
+  'Marylebone',
+  'Fitzrovia',
+  'Covent Garden',
+  'Holborn',
+  'Elephant and Castle',
+  'Vauxhall',
+  'Putney',
+  'Ealing',
+  'Hammersmith',
+]
+
+const OTHER_UK_CITIES = [
+  'Manchester',
+  'Birmingham',
+  'Glasgow',
+  'Edinburgh',
+  'Bristol',
+  'Leeds',
+  'Liverpool',
+  'Cardiff',
+  'Belfast',
+  'Sheffield',
+  'Newcastle upon Tyne',
+  'Nottingham',
+  'Brighton',
+  'Oxford',
+  'Cambridge',
+]
+
+export const UK_LOCATIONS = ['London, UK', ...LONDON_AREAS.map((area) => `${area}, London, UK`), ...OTHER_UK_CITIES.map((city) => `${city}, UK`)]

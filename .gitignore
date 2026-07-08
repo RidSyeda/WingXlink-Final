@@ -1,0 +1,18 @@
+node_modules
+dist
+server/node_modules
+server/data
+server/uploads
+temporary screenshots
+.env
+server/.env
+*.log
+.DS_Store
+*.tsbuildinfo
+.claude
+brand_assets
+CLAUDE.md
+screenshot.mjs
+serve.mjs
+backstage_scrape.txt
+WingXLink_Specification*.md
