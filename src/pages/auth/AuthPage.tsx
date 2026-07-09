@@ -6,6 +6,7 @@ import { InputField } from '@/components/ui/FormField'
 import { Combobox } from '@/components/ui/Combobox'
 import { Button } from '@/components/ui/Button'
 import { Tag } from '@/components/ui/Tag'
+import { TermsModal } from '@/components/TermsModal'
 import { useAuth } from '@/context/AuthContext'
 import { api } from '@/lib/api'
 import { DISCIPLINES, INTEREST_OPTIONS } from '@/lib/constants'
@@ -63,6 +64,9 @@ export function AuthPage({ role, initialMode = 'signup' }: AuthPageProps) {
   const [companies, setCompanies] = useState<Company[]>([])
   const [companyName, setCompanyName] = useState('')
 
+  const [agreedToTerms, setAgreedToTerms] = useState(false)
+  const [termsModalOpen, setTermsModalOpen] = useState(false)
+
   const copy = roleCopy[role]
 
   useEffect(() => {
@@ -87,6 +91,10 @@ export function AuthPage({ role, initialMode = 'signup' }: AuthPageProps) {
     }
     if (role === 'hiring-manager' && !companyName.trim()) {
       setError('Enter or select a company.')
+      return
+    }
+    if (!agreedToTerms) {
+      setError('You must read and agree to the Terms & Conditions to create an account.')
       return
     }
     const matchedCompany = companies.find((c) => c.name.toLowerCase() === companyName.trim().toLowerCase())
@@ -220,7 +228,21 @@ export function AuthPage({ role, initialMode = 'signup' }: AuthPageProps) {
                 </div>
               </div>
 
-              <Button type="submit" variant="primary" fullWidth size="lg">
+              <label className="flex items-start gap-2.5 text-sm text-midnight-dark/80">
+                <input
+                  type="checkbox"
+                  checked={agreedToTerms}
+                  readOnly
+                  onClick={() => setTermsModalOpen(true)}
+                  className="mt-0.5 h-4 w-4 cursor-pointer rounded border-midnight/30 text-luster focus:ring-luster/30"
+                />
+                I have read and agree to the{' '}
+                <button type="button" onClick={() => setTermsModalOpen(true)} className="font-semibold text-luster-dark underline hover:text-luster">
+                  Terms &amp; Conditions
+                </button>
+              </label>
+
+              <Button type="submit" variant="primary" fullWidth size="lg" disabled={!agreedToTerms}>
                 Create Account
               </Button>
             </form>
@@ -258,6 +280,8 @@ export function AuthPage({ role, initialMode = 'signup' }: AuthPageProps) {
           </p>
         </div>
       </div>
+
+      <TermsModal open={termsModalOpen} onClose={() => setTermsModalOpen(false)} onAccept={() => setAgreedToTerms(true)} />
     </div>
   )
 }
